@@ -15,6 +15,7 @@ const {
   variant = 'home',
   preloadFont,
   lang = 'en',
+  noindex = false,
 } = Astro.props;
 
 const canonicalURL = canonical || new URL(Astro.url.pathname, site.url).href;
@@ -32,6 +33,7 @@ const imageAlt = ogImageAlt || site.author;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

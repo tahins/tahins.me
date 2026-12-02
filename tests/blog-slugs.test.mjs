@@ -17,7 +17,7 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const blogDir = path.join(root, 'src/content/blog');
 
-const EXPECTED_POST_PATHS = [
+const EXPECTED_LISTED_POST_PATHS = [
   '/blog/3-dress-surah-yusuf/',
   '/blog/a-flock-of-evenings-part-1/',
   '/blog/ad-creator-tool/',
@@ -36,6 +36,13 @@ const EXPECTED_POST_PATHS = [
   '/blog/two-questions-before-work/',
   '/blog/weak-seeker/',
   '/blog/what-is-truth/',
+];
+
+const EXPECTED_UNLISTED_POST_PATHS = ['/blog/waswasah-suspicion-spouse/'];
+
+const EXPECTED_POST_PATHS = [
+  ...EXPECTED_LISTED_POST_PATHS,
+  ...EXPECTED_UNLISTED_POST_PATHS,
 ];
 
 const PREVIOUSLY_LIVE_SLUGS = [
@@ -124,9 +131,11 @@ test('fails on a missing slug, invalid format, or duplicate slug', () => {
 
 test('every post has a unique valid slug equal to its current URL', () => {
   assertSlugs(posts);
-  assert.equal(posts.length, 18);
+  assert.equal(posts.length, 19);
   const paths = posts.map((post) => `/blog/${post.slug}/`).sort();
   assert.deepEqual(paths, [...EXPECTED_POST_PATHS].sort());
+  const unlisted = posts.filter((post) => post.unlisted).map((post) => `/blog/${post.slug}/`);
+  assert.deepEqual(unlisted.sort(), [...EXPECTED_UNLISTED_POST_PATHS].sort());
   for (const post of posts) {
     const stem = post.file.replace(/\.mdx?$/, '');
     assert.equal(post.slug, stem, `${post.file} slug should match the filename`);
@@ -177,6 +186,15 @@ test('old_slugs become Netlify 301 lines, not Astro redirects', () => {
   assert.doesNotMatch(astroConfig, /redirects\s*:/);
 });
 
+test('unlisted posts are built, noindexed, and kept off lists, RSS, and the sitemap', () => {
+  assert.match(schema, /unlisted:\s*z\.boolean\(\)\.default\(false\)/);
+  assert.match(blogLib, /export async function getAccessiblePosts/);
+  assert.match(blogLib, /data\.unlisted !== true/);
+  assert.match(slugPage, /getAccessiblePosts/);
+  assert.match(slugPage, /noindex=\{post\.data\.unlisted === true\}/);
+  assert.match(astroConfig, /filter:\s*\(page\) => !unlistedSitemapUrls\.has\(page\)/);
+});
+
 test('built pages, RSS, and sitemap keep the same URL list; old_slugs are 301s', async (t) => {
   const dist = path.join(root, 'dist');
   if (!(await exists(dist))) {
@@ -204,11 +222,42 @@ test('built pages, RSS, and sitemap keep the same URL list; old_slugs are 301s',
     })
     .filter(Boolean)
     .sort();
-  assert.deepEqual(rssLinks, [...EXPECTED_POST_PATHS].sort());
+  assert.deepEqual(rssLinks, [...EXPECTED_LISTED_POST_PATHS].sort());
+  for (const url of EXPECTED_UNLISTED_POST_PATHS) {
+    assert.doesNotMatch(rss, new RegExp(url.replaceAll('/', '\\/')));
+  }
 
   const sitemap = await readFile(path.join(dist, 'sitemap-0.xml'), 'utf8');
-  for (const url of EXPECTED_POST_PATHS) {
+  for (const url of EXPECTED_LISTED_POST_PATHS) {
     assert.match(sitemap, new RegExp(`https://tahins\\.me${url.replaceAll('/', '\\/')}`));
+  }
+  for (const url of EXPECTED_UNLISTED_POST_PATHS) {
+    assert.doesNotMatch(sitemap, new RegExp(url.replaceAll('/', '\\/')));
+  }
+
+  const indexHtml = await readFile(path.join(dist, 'blog/index.html'), 'utf8');
+  for (const url of EXPECTED_UNLISTED_POST_PATHS) {
+    assert.doesNotMatch(indexHtml, new RegExp(url.replaceAll('/', '\\/')));
+  }
+
+  const tagDir = path.join(dist, 'blog/tags');
+  if (await exists(tagDir)) {
+    const tagFiles = (await walk(tagDir)).filter((file) => file.endsWith('index.html'));
+    for (const file of tagFiles) {
+      const html = await readFile(file, 'utf8');
+      for (const url of EXPECTED_UNLISTED_POST_PATHS) {
+        assert.doesNotMatch(
+          html,
+          new RegExp(url.replaceAll('/', '\\/')),
+          `${path.relative(dist, file)} must not link to unlisted ${url}`,
+        );
+      }
+    }
+  }
+
+  for (const url of EXPECTED_UNLISTED_POST_PATHS) {
+    const html = await readFile(path.join(dist, url.slice(1), 'index.html'), 'utf8');
+    assert.match(html, /<meta name="robots" content="noindex"/);
   }
 
   const redirectsPath = path.join(dist, '_redirects');

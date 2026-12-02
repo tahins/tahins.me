@@ -17,6 +17,8 @@ export async function loadBlogFrontmatter(blogDir) {
       file: name,
       slug: data.slug,
       old_slugs: Array.isArray(data.old_slugs) ? data.old_slugs : [],
+      draft: data.draft === true,
+      unlisted: data.unlisted === true,
     });
   }
   return posts;

@@ -4,11 +4,27 @@ import { postSlug } from './slugs.js';
 
 export { readingLabel, readingMinutes };
 
+function isHiddenDraft(data) {
+  return import.meta.env.PROD && data.draft === true;
+}
+
+function sortByDate(posts) {
+  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+
+/** Live posts that may be opened by URL, including unlisted ones. */
+export async function getAccessiblePosts() {
+  const posts = await getCollection('blog', ({ data }) => !isHiddenDraft(data));
+  return sortByDate(posts);
+}
+
+/** Listed posts only: omitted from the index, RSS, tags, and sidebar. */
 export async function getPublishedPosts() {
   const posts = await getCollection('blog', ({ data }) => {
-    return import.meta.env.PROD ? data.draft !== true : true;
+    if (isHiddenDraft(data)) return false;
+    return data.unlisted !== true;
   });
-  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return sortByDate(posts);
 }
 
 export function postPath(post) {
