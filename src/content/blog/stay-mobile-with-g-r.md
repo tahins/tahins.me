@@ -18,7 +18,7 @@ originalUrl: https://tahins.medium.com/597067493830
 
 ![Illustration](../../assets/blog/mobile-e-thakun-gr-er-sathe/image-1.jpeg)
 
-> মোবাইলে বিজ্ঞাপনের মাধ্যমে ক্রমবর্ধমান ক্রেতাদের সাথে থাকুন
+<p class="pull-quote">মোবাইলে বিজ্ঞাপনের মাধ্যমে ক্রমবর্ধমান ক্রেতাদের সাথে থাকুন</p>
 
 3G চালু হওয়ার পর থেকেই বাংলাদেশে ইন্টারনেট ব্যবহারের প্রসার অনেকটাই বেড়ে যায়। ২০১৪-র শেষ নাগাদ ইন্টারনেট ব্যবহারকারীর সংখ্যা [৩ কোটি ৫০ লক্ষ](https://web.archive.org/web/20150324040218/http://www.btrc.gov.bd/content/internet-subscribers-bangladesh-december-2013) থেকে বেড়ে দাড়ায় প্রায় [৪ কোটি ৪০ লক্ষ](https://web.archive.org/web/20150923194942/http://www.btrc.gov.bd/content/internet-subscribers-bangladesh-december-2014)। শুধু ২০১৫ সালেই এতে যোগ দেন আরো প্রায়[১ কোটি](https://web.archive.org/web/20180307014332/http://www.btrc.gov.bd/content/internet-subscribers-bangladesh-december-2015) ব্যবহারকারী। বর্তমানে বাংলাদেশের ৫ কোটি ৪০ লক্ষ ইন্টারনেট ব্যবহারকারীর প্রায় ৯৬%-ই মোবাইল মাধ্যম থেকে ব্যবহার করেন যাদের মধ্যে প্রায় ১ কোটি স্মার্টফোন ব্যবহারকারী। G&R-এর উপাত্তের দিকে তাকালেও আমরা একই চিত্র দেখতে পারি। ২০১৫ সালে আমাদের মোবাইল বিজ্ঞাপনের অনুরোধ ডেস্কটপকে ছাড়িয়ে গেছে।
 
