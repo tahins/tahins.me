@@ -7,7 +7,7 @@ import BlogAvatar from '../../components/BlogAvatar.astro';
 import ArticleCover from '../../components/ArticleCover.astro';
 import {
   formatDate,
-  getPublishedPosts,
+  getAccessiblePosts,
   isRemoteImage,
   postExcerpt,
   postLang,
@@ -21,7 +21,7 @@ import { COVER_BEFORE_TITLE } from '../../lib/article-layout.js';
 import { blogProfile, site } from '../../data/site.js';
 
 export async function getStaticPaths() {
-  const posts = await getPublishedPosts();
+  const posts = await getAccessiblePosts();
   return posts.map((post) => ({
     params: { slug: post.data.slug },
     props: { post },
@@ -65,6 +65,7 @@ if (heroIsRemote) {
   type="article"
   publishedTime={post.data.pubDate.toISOString()}
   tags={post.data.tags}
+  noindex={post.data.unlisted === true}
   preloadFont="/fonts/literata-latin-400-v3.103.woff2"
 >
   <BlogChrome>

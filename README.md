@@ -45,6 +45,7 @@ updatedDate: 2026-10-29T12:00:00.000Z   # optional
 tags:
   - engineering
 draft: false
+unlisted: false                        # optional; true builds the page but hides it from lists, RSS, and the sitemap
 featured: false                        # optional; true lists the post under Popular
 old_slugs: []                           # optional previous slugs; each becomes a 301
 heroImage: https://images.unsplash.com/photo-xxxxx
@@ -62,7 +63,7 @@ Your post in Markdown. Unsplash images stay as remote URLs. Screenshots belong i
 `slug` is required and is the only source of `/blog/<slug>/` — not the filename or title. Use lowercase a–z, 0–9, and hyphens; no leading, trailing, or double hyphens. Optional `old_slugs` lists previous slugs; the build writes Netlify 301s from `/blog/<old>/` to `/blog/<slug>/` in `dist/_redirects` so renaming a post does not break shared links.
 
 4. Push the branch. Netlify will build a deploy preview.
-5. Check the preview, then merge to publish. `draft: true` posts are omitted from production builds, RSS, and the sitemap.
+5. Check the preview, then merge to publish. `draft: true` posts are omitted from production builds, RSS, and the sitemap. `unlisted: true` posts are built and reachable at `/blog/<slug>/`, but stay off the blog index, tag pages, RSS, sitemap, and related listings, and they send a `noindex` robots meta tag.
 
 ## Import from Medium
 
