@@ -16,7 +16,7 @@ originalUrl: https://tahins.medium.com/937707e66678
 
 ![Illustration](../../assets/blog/go-mobile-with-g-r/image-1.jpeg)
 
-> Grab the fastest growing customer base with Mobile Advertising
+<p class="pull-quote">Grab the fastest growing customer base with Mobile Advertising</p>
 
 Since the introduction of 3G services, the internet has been spreading in Bangladesh at a fascinating speed. By the end of 2014, internet users grew from [35 million](https://web.archive.org/web/20150324040218/http://www.btrc.gov.bd/content/internet-subscribers-bangladesh-december-2013) to nearly [44 million](https://web.archive.org/web/20150923194942/http://www.btrc.gov.bd/content/internet-subscribers-bangladesh-december-2014). In 2015, we had [10.5 million](https://web.archive.org/web/20180307014332/http://www.btrc.gov.bd/content/internet-subscribers-bangladesh-december-2015) additional internet subscribers in Bangladesh. Of the 54 million active internet subscribers, nearly 96% are on mobile and 10 million use smartphones. G&R’s data also says the same. In 2015, our mobile inventory surpassed the desktop inventory.
 

@@ -36,7 +36,7 @@ As I’ve already said that, existing design tools out there are hard to figure 
 
 From our G&R experience, we see that many small advertisers want to create an advertiser campaign, they set up their campaign, add budget but get stuck when they are asked to upload their ad creatives. Being small businesses, most of them don’t have a design team or a designer into their team. Ad Creator Tool is intended for these small advertisers.
 
-> “A beautiful design comes from a beautiful mind. Tools should not be a barrier in the way.”
+<p class="pull-quote">“A beautiful design comes from a beautiful mind. Tools should not be a barrier in the way.”</p>
 
 ### How does it work?
 

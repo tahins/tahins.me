@@ -33,7 +33,7 @@ There are 3 laws of TDD.
 
 ![Illustration](../../assets/blog/the-mindset-behind-test-driven-development-tdd/image-1.png)
 
-> It is a *“break first, build later”* approach.
+<p class="pull-quote">It is a “break first, build later” approach.</p>
 
 ### Why TDD?
 
@@ -49,7 +49,9 @@ Writing tests after writing the code is hard. As the code can be written without
 
 Writing tests subsequently after writing code does not bode well, since we already know that our code works. Writing tests before the code can be fun, as the test at first fails, and then we write code to make it pass.
 
-When we write tests after the code, it leaves holes in the test suite, as we are highly likely to miss some corner cases here and there. When we run a test suite full of holes, passing all the tests means nothing at all.
+When we write tests after the code, it leaves holes in the test suite, as we are highly likely to miss some corner cases here and there.
+
+<p class="pull-quote">When we run a test suite full of holes, passing all the tests means nothing at all.</p>
 
 One of the primary reasons for doing TDD is that it makes refactoring a piece of cake. Most of the time we avoid fixing bad code in our project as it might break the system. With TDD, we can be brave about refactoring as we know that the consequences of our changes are just a “run all tests” away.
 
