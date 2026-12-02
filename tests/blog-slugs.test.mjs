@@ -29,6 +29,7 @@ const EXPECTED_POST_PATHS = [
   '/blog/justice-and-ihsan/',
   '/blog/less-time-managing-ads/',
   '/blog/lg-scratch-card/',
+  '/blog/nafs-series-1-three-states/',
   '/blog/phone-planned-obsolescence-part-1/',
   '/blog/stay-mobile-with-g-r/',
   '/blog/tdd-by-example/',
@@ -124,7 +125,7 @@ test('fails on a missing slug, invalid format, or duplicate slug', () => {
 
 test('every post has a unique valid slug equal to its current URL', () => {
   assertSlugs(posts);
-  assert.equal(posts.length, 18);
+  assert.equal(posts.length, 19);
   const paths = posts.map((post) => `/blog/${post.slug}/`).sort();
   assert.deepEqual(paths, [...EXPECTED_POST_PATHS].sort());
   for (const post of posts) {
