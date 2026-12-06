@@ -30,6 +30,7 @@ const EXPECTED_POST_PATHS = [
   '/blog/less-time-managing-ads/',
   '/blog/lg-scratch-card/',
   '/blog/phone-planned-obsolescence-part-1/',
+  '/blog/return-the-trust/',
   '/blog/stay-mobile-with-g-r/',
   '/blog/tdd-by-example/',
   '/blog/tdd-mindset/',
