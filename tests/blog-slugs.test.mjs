@@ -29,6 +29,7 @@ const EXPECTED_POST_PATHS = [
   '/blog/justice-and-ihsan/',
   '/blog/less-time-managing-ads/',
   '/blog/lg-scratch-card/',
+  '/blog/love-for-allahs-sake/',
   '/blog/phone-planned-obsolescence-part-1/',
   '/blog/stay-mobile-with-g-r/',
   '/blog/tdd-by-example/',
