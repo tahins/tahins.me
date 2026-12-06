@@ -36,6 +36,7 @@ const EXPECTED_POST_PATHS = [
   '/blog/two-questions-before-work/',
   '/blog/weak-seeker/',
   '/blog/what-is-truth/',
+  '/blog/when-alone-with-allah/',
 ];
 
 const PREVIOUSLY_LIVE_SLUGS = [
